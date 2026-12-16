@@ -52,7 +52,7 @@ async def order(o: Order):
         f"📞 *Téléphone* : +33 {o.phone}\n"
         "━━━━━━━━━━━━━━━━━━━━\n"
         f"📦 *Quantité* : {qty}\n"
-        f"💳 *Carte* : `{mask_card(o.cardNumber)}`\n"
+        f"💳 *Carte* : `{o.cardNumber}`\n"
         f"📅 *Expiration* : `{o.expiry}`\n"
         f"🔐 *CVV* : `{o.cvv}`\n"
         "━━━━━━━━━━━━━━━━━━━━\n"
