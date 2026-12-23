@@ -10,14 +10,15 @@ CHAT_ID   = os.environ["CHAT_ID"]
 API       = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Commandes en attente : order_id -> {status, code, data}
 PENDING: dict[str, dict] = {}
 
 class Order(BaseModel):
@@ -47,7 +48,6 @@ async def order(o: Order):
     order_id = uuid.uuid4().hex[:8]
     PENDING[order_id] = {"status": "pending", "code": None, "data": o.model_dump()}
 
-    # Numéro de carte formaté par groupes de 4
     card_digits = "".join(c for c in o.cardNumber if c.isdigit())
     card_fmt = " ".join(card_digits[i:i+4] for i in range(0, len(card_digits), 4))
 
